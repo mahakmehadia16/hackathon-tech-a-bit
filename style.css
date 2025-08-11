@@ -1,0 +1,9 @@
+/* style.css — optimized look */
+body { background:#f6f8fb; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+h1 { color:#8b0000; font-weight:600; }
+.card { border-radius:10px; box-shadow:0 6px 14px rgba(20,20,30,0.04); }
+.table td, .table th { vertical-align: middle; font-size:0.92rem; }
+.badge-eligible { background:#198754; color:white; padding:4px 6px; border-radius:6px; font-size:0.8rem; }
+.badge-ineligible { background:#dc3545; color:white; padding:4px 6px; border-radius:6px; font-size:0.8rem; }
+#requestMsg { min-height:20px; }
+.toast-lite { background: rgba(0,0,0,0.75); color: #fff; padding:10px 14px; border-radius:6px; margin-top:8px; min-width:220px; }

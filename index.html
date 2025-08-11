@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blood Shortage Alert — Optimized Demo</title>
+
+  <!-- Bootstrap (small) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container py-4">
+    <h1 class="mb-3 text-center">Blood Shortage Alert — Optimized Demo</h1>
+
+    <div class="card mb-3 p-3">
+      <div class="row g-2 align-items-center">
+        <div class="col-md-6">
+          <label class="form-label">Login as</label>
+          <select id="roleSelect" class="form-select">
+            <option value="hospital">Hospital</option>
+            <option value="donor">Donor (simulate)</option>
+            <option value="admin">Admin (view all)</option>
+          </select>
+        </div>
+
+        <p id="messageArea"></p>
+
+        <div class="col-md-6 text-end">
+          <button id="resetBtn" class="btn btn-outline-danger">Reset Demo Data</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- left column: request + inventory -->
+      <div class="col-lg-5">
+        <div class="card mb-3 p-3">
+          <h5>Create Emergency Request</h5>
+          <form id="requestForm" class="mt-2">
+            <div class="mb-2">
+              <label class="form-label">Blood Group</label>
+              <select id="req_bloodGroup" class="form-select" required>
+                <option value="">Select</option>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+              </select>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Units Needed</label>
+              <input id="req_units" class="form-control" type="number" value="1" min="1" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Radius (km)</label>
+              <input id="req_radius" class="form-control" type="number" value="10" min="1">
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Hospital Location (lat, lng)</label>
+              <div class="d-flex gap-2">
+                <input id="req_lat" class="form-control" placeholder="Latitude (e.g. 28.7041)">
+                <input id="req_lng" class="form-control" placeholder="Longitude (e.g. 77.1025)">
+              </div>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-danger" type="submit">Raise Emergency</button>
+              <button id="refreshBtn" class="btn btn-secondary" type="button">Refresh Dashboard</button>
+            </div>
+            <div id="requestMsg" class="mt-2"></div>
+          </form>
+        </div>
+
+        <div class="card mb-3 p-3">
+          <h5>Inventory (Simulated)</h5>
+          <canvas id="inventoryChart" height="140"></canvas>
+        </div>
+      </div>
+
+      <!-- right column: dashboard + donors -->
+      <div class="col-lg-7">
+        <div class="card mb-3 p-3">
+          <h5>Live Requests Dashboard</h5>
+          <div id="requestsContainer" class="mt-2"></div>
+        </div>
+
+        <div class="card p-3">
+          <h5>Donor Database (Simulated)</h5>
+          <div class="table-responsive">
+            <table class="table table-sm" id="donorTable">
+              <thead>
+                <tr>
+                  <th>Name</th><th>Blood</th><th>Last Donation</th><th>Location</th><th>Contact</th><th>Eligible</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- lightweight notification area -->
+    <div id="toasts" class="position-fixed bottom-0 end-0 p-3" style="z-index:1100;"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
